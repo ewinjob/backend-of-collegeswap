@@ -6,13 +6,11 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 
-// 3. Connect to Database & Seed Initial Products if empty
+// 3. Connect to the database and seed the campus directory if it is empty.
 require('./db/connection');
 const mongoose = require('mongoose');
-const seedInitialProducts = require('./db/seedProducts');
 const seedInitialColleges = require('./db/seedColleges');
 mongoose.connection.once('open', () => {
-  seedInitialProducts();
   seedInitialColleges();
 });
 
